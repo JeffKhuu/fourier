@@ -1,0 +1,11 @@
+#pragma once
+
+#include <math.h>
+#include <stdio.h>
+#include <string.h>
+#define NANOSVG_ALL_COLOR_KEYWORDS  // Include full list of color keywords.
+#define NANOSVG_IMPLEMENTATION      // Expands implementation
+#include "nanosvg.h"
+#include "raylib.h"
+#include <vector>
+std::vector<Vector2> samplePath(NSVGpath *path, int samplesPerSegment);
