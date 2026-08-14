@@ -40,7 +40,16 @@ int main() {
 		print(stderr, "Could not find an SVG in the given path");
 		return 1;
 	}
-	NSVGpath *path = image->shapes->paths;
+	if (image->shapes == nullptr) {
+		print(stderr, "Could not find any shapes in the given SVG image");
+		return 1;
+	}
+	NSVGshape *shapes = image->shapes;
+	if (shapes->paths == nullptr) {
+		print(stderr, "Could not find any paths in the given shapes");
+		return 1;
+	}
+	NSVGpath *path = shapes->paths;
 
 	TraceLog(LOG_INFO, "SVG Loaded");
 
@@ -103,6 +112,5 @@ int main() {
 		{ img.draw((Vector2){0, 0}); }
 		EndMode2D();
 		EndDrawing();
-		//----------------------------------------------------------------------------------
 	};
 }
